@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Dusky Chat
+Comment=Tiny realtime chat popup (Ctrl+Super+C)
+Exec=sh -c '"$HOME/.local/bin/dusky-chat-toggle" show'
+Icon=dusky-chat
+Terminal=false
+Categories=Network;Chat;
+StartupWMClass=dusky_chat

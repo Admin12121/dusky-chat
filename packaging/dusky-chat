@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Dusky Chat launcher
+app="$HOME/.local/share/dusky-chat/app/dusky-chat"
+extra=()
+# Chromium's sandbox needs unprivileged user namespaces (or a setuid chrome-sandbox).
+if [[ -r /proc/sys/kernel/unprivileged_userns_clone && $(</proc/sys/kernel/unprivileged_userns_clone) == 0 ]]; then
+  extra+=(--no-sandbox)
+fi
+exec "$app" "${extra[@]}" "$@"

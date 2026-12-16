@@ -1,0 +1,15 @@
+[Unit]
+Description=Dusky Chat (realtime chat popup)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=%h/.local/bin/dusky-chat --hidden
+Slice=app.slice
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target

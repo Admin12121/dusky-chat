@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--dc-font);
+  --font-mono: var(--dc-font);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-dc-accent: var(--dc-accent);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  @keyframes skeleton {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Dusky palette: --dc-bg / --dc-fg are overwritten at runtime from foot's
+   matugen colors; --dc-accent is the Dusky Polkit border blue. */
+:root {
+  --dc-bg: #1a110f;
+  --dc-fg: #f1dfdb;
+  --dc-accent: #89b4fa;
+  --dc-font: "JetBrains Mono", "JetBrainsMono Nerd Font", monospace;
+
+  --background: var(--dc-bg);
+  --foreground: var(--dc-fg);
+  --card: color-mix(in oklab, var(--dc-bg) 92%, var(--dc-fg));
+  --card-foreground: var(--dc-fg);
+  --popover: var(--dc-bg);
+  --popover-foreground: var(--dc-fg);
+  --primary: var(--dc-accent);
+  --primary-foreground: var(--dc-bg);
+  --secondary: color-mix(in oklab, var(--dc-bg) 85%, var(--dc-fg));
+  --secondary-foreground: var(--dc-fg);
+  --muted: color-mix(in oklab, var(--dc-bg) 86%, var(--dc-fg));
+  --muted-foreground: color-mix(in oklab, var(--dc-fg) 60%, var(--dc-bg));
+  --accent: color-mix(in oklab, var(--dc-bg) 85%, var(--dc-fg));
+  --accent-foreground: var(--dc-fg);
+  --destructive: #f38ba8;
+  --destructive-foreground: #f38ba8;
+  --border: color-mix(in oklab, var(--dc-fg) 14%, transparent);
+  --input: color-mix(in oklab, var(--dc-fg) 18%, transparent);
+  --ring: var(--dc-accent);
+  --radius: 0.5rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    @apply h-full overflow-hidden;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-[13px] antialiased;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--dc-accent) 45%, transparent);
+  }
+}

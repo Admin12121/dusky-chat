@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Toggle / show / hide / quit Dusky Chat.  Bound to SUPER+CTRL+C by install.sh.
+cmd="${1:-toggle}"
+sock="${XDG_RUNTIME_DIR:-/tmp}/dusky-chat.sock"
+
+if [[ -S $sock ]]; then
+  if command -v socat >/dev/null 2>&1; then
+    printf '%s' "$cmd" | socat -t1 - "UNIX-CONNECT:$sock" >/dev/null 2>&1 && exit 0
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -S -c 'import socket,sys
+s=socket.socket(socket.AF_UNIX);s.settimeout(1);s.connect(sys.argv[1]);s.sendall(sys.argv[2].encode());s.recv(8)' \
+      "$sock" "$cmd" 2>/dev/null && exit 0
+  fi
+fi
+
+[[ $cmd == quit || $cmd == hide ]] && exit 0
+# Not running (or no socket client available): start it / hand off via single-instance.
+exec "$HOME/.local/bin/dusky-chat" "--$cmd"
