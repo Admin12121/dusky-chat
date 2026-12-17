@@ -2,10 +2,7 @@
 
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import {
-  ScrollAreaPrimitive,
-  ScrollBar,
-} from "@/components/ui/scroll-area";
+import { ScrollAreaPrimitive } from "@/components/ui/scroll-area";
 import { ChatJumpToLatestButton } from "./chat-jump-to-latest-button";
 import type { ChatScrollController } from "./hooks/use-chat-scroll";
 
@@ -60,8 +57,6 @@ export function ChatConversation({
             {children}
           </ScrollAreaPrimitive.Content>
         </ScrollAreaPrimitive.Viewport>
-        <ScrollBar orientation="vertical" />
-        <ScrollBar orientation="horizontal" />
         <ScrollAreaPrimitive.Corner data-slot="scroll-area-corner" />
       </ScrollAreaPrimitive.Root>
       {scroll.showJump && !inactive && (

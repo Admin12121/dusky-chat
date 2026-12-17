@@ -25,5 +25,5 @@ dist-ssr
 
 # Dusky Chat
 .env
-electron/config.json
+src-tauri/config.json
 release

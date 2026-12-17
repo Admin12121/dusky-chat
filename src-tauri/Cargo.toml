@@ -1,0 +1,25 @@
+[package]
+name = "dusky-chat"
+version = "2.0.0"
+description = "Dusky Chat: tiny realtime chat popup for Hyprland"
+authors = ["admin12121"]
+edition = "2021"
+
+[lib]
+name = "dusky_chat_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

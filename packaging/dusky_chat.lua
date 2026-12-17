@@ -3,7 +3,7 @@
 -- stay_focused / dim_around, so it never traps focus.
 hl.window_rule({
     name = "dusky_chat",
-    match = { class = "^(dusky_chat)$" },
+    match = { class = "^(dusky_chat|dusky-chat)$" },
     float = true,
     pin = true,
     size = {440, 560},

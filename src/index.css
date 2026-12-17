@@ -90,3 +90,11 @@
     background: color-mix(in oklab, var(--dc-accent) 45%, transparent);
   }
 }
+
+/* no scrollbars anywhere (still scrolls with wheel / touchpad / keys) */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
